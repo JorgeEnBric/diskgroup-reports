@@ -179,5 +179,5 @@ export async function downloadReport({ diskgroup, results, queries, links = [], 
   }
 
   const stamp = generatedAt.toISOString().slice(0, 10).replace(/-/g, '');
-  doc.save(`reporte_diskgroups_${diskgroup}_${stamp}.pdf`);
+  doc.save(`Validacion_Cruzada_${diskgroup}_${stamp}.pdf`);
 }

@@ -25,7 +25,7 @@ export async function downloadTemplate({ diskgroup, results, queries, links = []
 
   const disposition = response.headers.get('content-disposition') ?? '';
   const filename = /filename="([^"]+)"/.exec(disposition)?.[1]
-    ?? `reporte_diskgroups_${label}.docx`;
+    ?? `Validacion_Cruzada_${label}.docx`;
   const url = URL.createObjectURL(await response.blob());
   const anchor = document.createElement('a');
   anchor.href = url;

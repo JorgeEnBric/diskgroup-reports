@@ -244,7 +244,7 @@ function today(): { long: string; stamp: string } {
 }
 
 export function templateFilename(label: string): string {
-  return `reporte_diskgroups_${label}_${today().stamp}.docx`;
+  return `Validacion_Cruzada_${label}_${today().stamp}.docx`;
 }
 
 /** Rellena Template.docx conservando el resto del paquete (logo, estilos, encabezado). */
