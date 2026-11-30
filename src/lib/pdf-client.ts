@@ -1,4 +1,5 @@
 import { buildRelationScripts } from './relation-script';
+import { databaseNameFromResults, dateStamp, reportFilename } from './report-filename';
 import type { DiskLink, QueryMeta, QueryResult } from './types';
 
 export interface PdfInput {
@@ -178,6 +179,6 @@ export async function downloadReport({ diskgroup, results, queries, links = [], 
     doc.text(`Pagina ${page} de ${totalPages}`, pageWidth - 45, pageHeight - 18, { align: 'right' });
   }
 
-  const stamp = generatedAt.toISOString().slice(0, 10).replace(/-/g, '');
-  doc.save(`Validacion_Cruzada_${diskgroup}_${stamp}.pdf`);
+  const stamp = dateStamp(generatedAt);
+  doc.save(reportFilename(diskgroup, databaseNameFromResults(results), stamp, 'pdf'));
 }

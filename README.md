@@ -79,7 +79,7 @@ Marcadores reemplazados:
 - `[Tabla2. Discos candidatos]` → tabla de la consulta `dg_disks`.
 - `[Tablas de discos de diskgroups solicitadas]` → una sección por cada consulta **Ver discos** que haya generado el usuario, con el título `Discos del diskgroup NOMBRE` y su tabla. Si no se solicitó ninguno, se escribe `No se solicitaron discos de diskgroups.`.
 
-Si alguna consulta maestra no se ejecutó, su tabla queda con una fila `Sin datos`. Los marcadores `Tabla1` y `Tabla2` se rellenan en **todas** sus apariciones (por ejemplo, también en la sección 4 de validación cruzada). El nombre descargado es `Validacion_Cruzada_<ETIQUETA>_<YYYYMMDD>.docx`. El procesamiento ocurre solo en el servidor: el navegador recibe el `.docx` ya terminado.
+Si alguna consulta maestra no se ejecutó, su tabla queda con una fila `Sin datos`. Los marcadores `Tabla1` y `Tabla2` se rellenan en **todas** sus apariciones (por ejemplo, también en la sección 4 de validación cruzada). El nombre descargado es `Validacion_Cruzada_<ETIQUETA>_<BD>_<YYYYMMDD>.docx`, usando el `DATABASE_NAME` de la consulta `db_name`; si esa consulta no se ejecutó, se omite el segmento `<BD>`. El PDF sigue el mismo patrón con extensión `.pdf`. El procesamiento del `.docx` ocurre solo en el servidor: el navegador recibe el archivo ya terminado.
 
 ## Discos del diskgroup
 

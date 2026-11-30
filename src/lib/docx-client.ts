@@ -1,3 +1,4 @@
+import { databaseNameFromResults, dateStamp, reportFilename } from './report-filename';
 import type { DiskLink, QueryMeta, QueryResult } from './types';
 
 export interface TemplateInput {
@@ -25,7 +26,7 @@ export async function downloadTemplate({ diskgroup, results, queries, links = []
 
   const disposition = response.headers.get('content-disposition') ?? '';
   const filename = /filename="([^"]+)"/.exec(disposition)?.[1]
-    ?? `Validacion_Cruzada_${label}.docx`;
+    ?? reportFilename(label, databaseNameFromResults(results), dateStamp(), 'docx');
   const url = URL.createObjectURL(await response.blob());
   const anchor = document.createElement('a');
   anchor.href = url;

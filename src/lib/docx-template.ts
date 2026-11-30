@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { buildRelationScripts } from './relation-script';
+import { dateStamp, reportFilename } from './report-filename';
 import type { DiskLink, QueryMeta, QueryResult } from './types';
 
 export interface TemplateInput {
@@ -240,11 +241,11 @@ function today(): { long: string; stamp: string } {
   const day = String(now.getDate()).padStart(2, '0');
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const year = String(now.getFullYear());
-  return { long: `${day}/${month}/${year}`, stamp: `${year}${month}${day}` };
+  return { long: `${day}/${month}/${year}`, stamp: dateStamp(now) };
 }
 
-export function templateFilename(label: string): string {
-  return `Validacion_Cruzada_${label}_${today().stamp}.docx`;
+export function templateFilename(label: string, databaseName = ''): string {
+  return reportFilename(label, databaseName, today().stamp, 'docx');
 }
 
 /** Rellena Template.docx conservando el resto del paquete (logo, estilos, encabezado). */

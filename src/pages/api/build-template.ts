@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { buildTemplateDocument, templateFilename } from '../../lib/docx-template';
 import { forbidden, isAllowedMutation, json } from '../../lib/http';
 import { isValidDiskgroup } from '../../lib/queries';
+import { databaseNameFromResults } from '../../lib/report-filename';
 import type { CheckStatus, DiskLink, QueryMeta, QueryResult, ResultRow } from '../../lib/types';
 
 function asQueries(value: unknown): QueryMeta[] {
@@ -136,16 +137,18 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: 'Diskgroups nuevos inválidos: usa nombres añadidos válidos.' }, 400);
   }
 
+  const results = asResults(body.results);
+
   try {
     const docx = await buildTemplateDocument({
       label,
-      results: asResults(body.results),
+      results,
       queries: asQueries(body.queries),
       links,
       diskgroups,
       newDiskgroups,
     });
-    const filename = templateFilename(label);
+    const filename = templateFilename(label, databaseNameFromResults(results));
 
     return new Response(new Uint8Array(docx), {
       status: 200,
