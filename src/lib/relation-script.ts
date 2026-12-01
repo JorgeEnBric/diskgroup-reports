@@ -43,11 +43,11 @@ export function buildRelationScripts(
     if (paths.length === 0) continue;
 
     const quoted = paths.map(quotedPath);
-    const disks = quoted.length === 1 ? quoted[0] : `(${quoted.join(', ')})`;
+    const disks = quoted.length === 1 ? quoted[0] : `${quoted.join(', ')}`;
     scripts.push(
       created.has(name)
-        ? `CREATE DISKGROUP ${name}  EXTERNAL REDUNDANCY DISK ${disks} REBALANCE POWER 8;`
-        : `ALTER DISKGROUP ${name} ADD DISK ${disks} REBALANCE POWER 8;`,
+        ? `CREATE DISKGROUP ${name}  EXTERNAL REDUNDANCY DISK ${disks};`
+        : `ALTER DISKGROUP ${name} ADD DISK ${disks} REBALANCE POWER 15;`,
     );
   }
 
